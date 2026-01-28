@@ -12,7 +12,7 @@
    $ mvn package 
    
    Maven uses JAVA_HOME to locate the JVM, so make sure
-   it points to JDK 13, or earlier.
+   it points to JDK 17, or earlier.
 
 2. Open a web brower to http://localhost/hello
    It will display some JSON with an id that is
@@ -30,7 +30,7 @@
    created when a new request comes in. The event is commited to JFR when the
    requests end. In each event, the request URI is stored.
 
-4. Start a second shell where JDK_14\bin is on the path. To dump a recording file, 
+4. Start a second shell where JDK_17\bin is on the path. To dump a recording file, 
    the jcmd tool can be used:
 
    $ jcmd hello.app.Application JFR.dump filename=dump.jfr
