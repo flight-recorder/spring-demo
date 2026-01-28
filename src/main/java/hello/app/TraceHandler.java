@@ -20,11 +20,12 @@ public class TraceHandler implements HandlerInterceptor {
         public String requestURI;
     }
 
-    private HttpRequestEvent event;
+    private final ThreadLocal<HttpRequestEvent> eventHolder = new ThreadLocal<>();
 
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
-        event = new HttpRequestEvent();
+        HttpRequestEvent event = new HttpRequestEvent();
+        eventHolder.set(event);
         event.begin();
         return true;
     }
@@ -32,8 +33,12 @@ public class TraceHandler implements HandlerInterceptor {
     @Override
     public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler,
             Exception ex) {
-        event.requestURI = request.getRequestURI();
-        event.end();
-        event.commit();
+        HttpRequestEvent event = eventHolder.get();
+        if (event != null) {
+          event.requestURI = request.getRequestURI();
+          event.end();
+          event.commit();
+          eventHolder.remove();
+        }
     }
 }
